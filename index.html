@@ -12,12 +12,13 @@
       background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(234, 88, 12, 0.22), transparent 65%), #08090c;
       color: #f8fafc;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 24px;
     }
     .card {
-      max-width: 760px;
+      max-width: 860px;
       width: 100%;
       background: #131720;
       border: 1px solid rgba(148, 163, 184, 0.2);
@@ -41,7 +42,7 @@
     .actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0; }
     a.btn {
       text-decoration: none;
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 10px;
       font-weight: 700;
       font-size: 14px;
@@ -54,6 +55,30 @@
       border-color: #ea580c;
       color: #fff;
     }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .os-box {
+      background: #0b0e14;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .os-box h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: #f8fafc;
+    }
+    .os-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
     pre {
       background: #05070b;
       border: 1px solid rgba(148, 163, 184, 0.18);
@@ -64,26 +89,67 @@
       color: #cbd5e1;
     }
     code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      font-size: 13px;
+      color: #fde68a;
+    }
   </style>
 </head>
 <body>
   <main class="card">
-    <span class="badge">Web App Live · Build 1.0.0+54a12a6 Ready</span>
+    <span class="badge">Web App Live · Build 1.0.0+f888d0b</span>
     <h1>Postie API Platform</h1>
     <p>
-      <strong>Postie Web</strong> is live right now in your browser directly from GitHub Pages.
-      Windows (<code>.exe</code> Setup &amp; Portable), Linux (<code>.AppImage</code>, <code>.deb</code>, <code>.tar.gz</code>),
-      and macOS Universal (<code>.dmg</code>, <code>.zip</code>) desktop installers are built in <code>Minjxnx/postie</code>
-      and will populate this portal automatically once <code>RELEASES_REPO_TOKEN</code> runs the GitHub Actions sync job.
+      <strong>Postie Web</strong> runs live right in your browser from GitHub Pages with the built-in
+      <strong>Download App</strong> panel for Windows (<code>.exe</code>), Linux (<code>.AppImage</code>,
+      <code>.deb</code>, <code>.tar.gz</code>), and macOS Universal (<code>.dmg</code>, <code>.zip</code>).
     </p>
     <div class="actions">
       <a class="btn btn-primary" href="./app/">Launch Postie Web App</a>
       <a class="btn" href="./SHA256SUMS.txt">View SHA256SUMS.txt</a>
-      <a class="btn" href="https://github.com/Minjxnx/postie-releases">GitHub Release Repo</a>
+      <a class="btn" href="https://github.com/Minjxnx/postie/releases/tag/latest-build" target="_blank" rel="noopener">Maintainer Private Release (v1.0.0+f888d0b)</a>
     </div>
-    <p style="font-size:13px;margin-bottom:8px;">One-time command to let GitHub Actions mirror all 7 desktop installers (~701 MB) to public Releases in ~20s:</p>
+
+    <div class="grid">
+      <div class="os-box">
+        <h3>Windows (x64)</h3>
+        <ul>
+          <li><code>Postie-Windows-x64-Setup.exe</code> (77.6 MB)</li>
+          <li><code>Postie-Windows-x64-Portable.exe</code> (77.3 MB)</li>
+        </ul>
+      </div>
+      <div class="os-box">
+        <h3>Linux (x86_64)</h3>
+        <ul>
+          <li><code>Postie-Linux-x86_64.AppImage</code> (103.2 MB)</li>
+          <li><code>Postie-Linux-amd64.deb</code> (71.7 MB)</li>
+          <li><code>Postie-Linux-x86_64.tar.gz</code> (97.8 MB)</li>
+        </ul>
+      </div>
+      <div class="os-box">
+        <h3>macOS (Universal)</h3>
+        <ul>
+          <li><code>Postie-macOS-Universal.dmg</code> (171.3 MB)</li>
+          <li><code>Postie-macOS-Universal.zip</code> (165.7 MB)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Public Desktop Mirror Setup Required (1-step):</strong>
+      All 7 desktop installers (~765 MB) are already compiled on <code>Minjxnx/postie</code> run
+      <code>49129491739</code>. Set <code>RELEASES_REPO_TOKEN</code> (a Fine-Grained PAT scoped ONLY to
+      <code>Minjxnx/postie-releases</code> with <em>Contents: Read &amp; write</em>) and trigger the workflow
+      below so GitHub Actions mirrors all installers directly into public GitHub Releases and enables one-click
+      public downloads on this portal:
+    </div>
     <pre>gh secret set RELEASES_REPO_TOKEN --repo Minjxnx/postie
-gh run rerun 49119749950 --repo Minjxnx/postie</pre>
+gh workflow run build-release.yml --repo Minjxnx/postie</pre>
   </main>
 </body>
 </html>
