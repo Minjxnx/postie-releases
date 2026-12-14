@@ -1,0 +1,34 @@
+{
+  "version": "1.0.0",
+  "tag": "v1.0.0",
+  "channel": "stable",
+  "notes": "Postie Stable Release (1.0.0, commit fc72cd6) with Windows, Linux, and macOS Desktop installers + Web App + SHA256SUMS.txt.",
+  "pub_date": "2026-12-13T16:58:31Z",
+  "repo": "Minjxnx/postie-releases",
+  "platforms": {
+    "windows-x86_64": {
+      "url": "https://github.com/Minjxnx/postie-releases/releases/download/v1.0.0/Postie-Windows-x64-Setup.exe",
+      "sha256": "04fd3d23849bf50e3215baa51eee60d2c172f945bd31e82c3d5b02fc6cbe7b7f",
+      "size": 81330047,
+      "filename": "Postie-Windows-x64-Setup.exe"
+    },
+    "linux-x86_64-appimage": {
+      "url": "https://github.com/Minjxnx/postie-releases/releases/download/v1.0.0/Postie-Linux-x86_64.AppImage",
+      "sha256": "98c4f92c96ac11b7623b4e5614533d24015ac6480aff843dfd0033cc14fdd2fe",
+      "size": 107993389,
+      "filename": "Postie-Linux-x86_64.AppImage"
+    },
+    "linux-x86_64": {
+      "url": "https://github.com/Minjxnx/postie-releases/releases/download/v1.0.0/Postie-Linux-x86_64.tar.gz",
+      "sha256": "3c62b2b55912e55abc875da2a38175a14650fed9d84ac6ce4ec887852f8bcb92",
+      "size": 102569294,
+      "filename": "Postie-Linux-x86_64.tar.gz"
+    },
+    "darwin-universal": {
+      "url": "https://github.com/Minjxnx/postie-releases/releases/download/v1.0.0/Postie-macOS-Universal.dmg",
+      "sha256": "ec2bab1b73a6533974170f17bdf82c7ed9f414480c8bcdbc9217a710dc09baa1",
+      "size": 179653789,
+      "filename": "Postie-macOS-Universal.dmg"
+    }
+  }
+}

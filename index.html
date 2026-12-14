@@ -3,153 +3,1278 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Postie — Cross-Platform API Development Platform</title>
+  <title>Postie (1.0.0) — Cross-Platform API Development Platform</title>
+  <meta name="description" content="Download Postie for Windows, macOS, and Linux, or launch Postie Web directly in your browser. Zero-CORS desktop client, Postman v2.1 import/export, pm.* tests, and hybrid Git/Cloud workspaces." />
   <style>
+    :root {
+      --bg: #08090c;
+      --bg-elev: #0e1117;
+      --panel: #131720;
+      --panel-alt: #181e29;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(248, 250, 252, 0.25);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --accent-soft: rgba(234, 88, 12, 0.16);
+      --amber: #f59e0b;
+      --green: #10b981;
+      --blue: #38bdf8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(234, 88, 12, 0.22), transparent 65%), #08090c;
-      color: #f8fafc;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(234, 88, 12, 0.20), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(245, 158, 11, 0.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
       min-height: 100vh;
+    }
+    a { color: inherit; }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px 72px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 9, 12, 0.84);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 34px;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 24px;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      text-decoration: none;
     }
-    .card {
-      max-width: 860px;
-      width: 100%;
-      background: #131720;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 20px;
-      padding: 34px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ea580c, #f59e0b);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(234, 88, 12, 0.38);
     }
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(16, 185, 129, 0.15);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .nav-links a {
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hero {
+      background: linear-gradient(155deg, rgba(19, 23, 32, 0.96), rgba(12, 14, 20, 0.94));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      display: grid;
+      gap: 28px;
+      grid-template-columns: 1.15fr 0.95fr;
+      margin-bottom: 22px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+    }
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; padding: 24px; }
+    }
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 14px;
     }
-    h1 { margin: 0 0 10px; font-size: 32px; letter-spacing: -0.02em; }
-    p { color: #94a3b8; line-height: 1.6; }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0; }
-    a.btn {
-      text-decoration: none;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 14px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      color: #f8fafc;
-      background: rgba(255, 255, 255, 0.05);
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(234, 88, 12, 0.35);
+      color: #fdba74;
     }
-    a.btn-primary {
-      background: #ea580c;
-      border-color: #ea580c;
+    .badge.ok {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+    .badge.info {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.32);
+      color: #7dd3fc;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 4.2vw, 44px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    .lead {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .version-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .channel-switch {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(8, 9, 12, 0.85);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+    .version-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: 12px;
+      background: rgba(8, 9, 12, 0.85);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .version-select {
+      background: transparent;
+      color: var(--text);
+      border: 0;
+      outline: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding-right: 4px;
+    }
+    .version-select option {
+      background: #131720;
+      color: #f8fafc;
+    }
+    .version-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .version-pill-btn {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .version-pill-btn.active {
+      background: rgba(234, 88, 12, 0.22);
+      color: #fed7aa;
+      border-color: rgba(234, 88, 12, 0.55);
+    }
+    .channel-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .channel-btn.active {
+      background: var(--accent);
       color: #fff;
+    }
+    .channel-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .hero-cta-box {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: grid;
+      gap: 12px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--border-strong);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      padding: 12px 20px;
+      font-size: 15px;
+      box-shadow: 0 10px 26px rgba(234, 88, 12, 0.32);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn-web {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+    .btn-web:hover {
+      background: rgba(56, 189, 248, 0.24);
+      color: #fff;
+    }
+    .btn-download {
+      background: var(--accent-soft);
+      border-color: rgba(234, 88, 12, 0.35);
+      color: #fed7aa;
+      flex: 1;
+    }
+    .btn-download:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-ghost {
+      font-size: 12px;
+      padding: 7px 11px;
+    }
+    .meta-line {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    /* Postie UI Preview Mockup */
+    .mockup {
+      background: #0a0c10;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .mockup-bar {
+      background: #11151d;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(148, 163, 184, 0.35); }
+    .dot.r { background: #ef4444; }
+    .dot.y { background: #f59e0b; }
+    .dot.g { background: #10b981; }
+    .mockup-body {
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+    .req-bar {
+      background: linear-gradient(135deg, rgba(234, 88, 12, 0.14), rgba(19, 23, 32, 0.92));
+      border: 1px solid rgba(234, 88, 12, 0.32);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+    }
+    .method-pill {
+      background: rgba(234, 88, 12, 0.25);
+      color: #fdba74;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+    }
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .hud-cell {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .hud-label { font-size: 11px; color: var(--muted); }
+    .hud-val { font-size: 13.5px; font-weight: 700; margin-top: 2px; }
+    .pill-strip {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mini-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #6ee7b7;
+    }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+    @media (max-width: 760px) {
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .stat-num { font-size: 20px; font-weight: 800; color: #fff; }
+    .stat-desc { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    section.block {
+      margin-top: 48px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .feature-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: grid;
+      gap: 8px;
+    }
+    .feature-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: #fdba74;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .feature-card h3 { margin: 4px 0 0; font-size: 16.5px; }
+    .feature-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 820px) {
+      .flow-grid { grid-template-columns: 1fr; }
+    }
+    .flow-card {
+      background: linear-gradient(180deg, var(--panel), var(--bg-elev));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .flow-step {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #fdba74;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: #0f172a;
+      border-color: #fff;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin: 20px 0;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
     }
-    .os-box {
-      background: #0b0e14;
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 12px;
-      padding: 14px 16px;
+    .asset-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .os-box h3 {
-      margin: 0 0 8px;
-      font-size: 15px;
-      color: #f8fafc;
+    .asset-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .os-box ul {
+    .os-pill, .size-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+    }
+    .asset-card h3 { margin: 0; font-size: 16px; }
+    .asset-desc {
       margin: 0;
-      padding-left: 18px;
-      color: #cbd5e1;
-      font-size: 12.5px;
-      line-height: 1.65;
-    }
-    pre {
-      background: #05070b;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 10px;
-      padding: 14px;
-      overflow-x: auto;
-      font-size: 12.5px;
-      color: #cbd5e1;
-    }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    .note {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: rgba(245, 158, 11, 0.08);
-      border: 1px solid rgba(245, 158, 11, 0.28);
+      color: var(--muted);
       font-size: 13px;
-      color: #fde68a;
+      min-height: 40px;
+    }
+    .asset-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sha-preview {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      background: rgba(0, 0, 0, 0.28);
+      padding: 6px 8px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .guide-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .guide-body { display: none; margin-top: 14px; }
+    .guide-body.active { display: block; }
+    pre.verify {
+      background: #04060a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: #cbd5e1;
+      overflow-x: auto;
+      margin: 10px 0 0;
+    }
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+    details.faq-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14.5px;
+    }
+    details.faq-item p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <span class="badge">Web App Live · Build 1.0.0+f888d0b</span>
-    <h1>Postie API Platform</h1>
-    <p>
-      <strong>Postie Web</strong> runs live right in your browser from GitHub Pages with the built-in
-      <strong>Download App</strong> panel for Windows (<code>.exe</code>), Linux (<code>.AppImage</code>,
-      <code>.deb</code>, <code>.tar.gz</code>), and macOS Universal (<code>.dmg</code>, <code>.zip</code>).
-    </p>
-    <div class="actions">
-      <a class="btn btn-primary" href="./app/">Launch Postie Web App</a>
-      <a class="btn" href="./SHA256SUMS.txt">View SHA256SUMS.txt</a>
-      <a class="btn" href="https://github.com/Minjxnx/postie/releases/tag/latest-build" target="_blank" rel="noopener">Maintainer Private Release (v1.0.0+f888d0b)</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">P</span>
+        <span>Postie</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#architecture">Desktop &amp; Web</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-web btn-ghost" href="https://minjxnx.github.io/postie-releases/app/">Launch Web App</a>
+        <a class="btn btn-ghost" href="./latest.json">latest.json</a>
+        <a class="btn btn-ghost" href="./SHA256SUMS.txt">SHA256SUMS.txt</a>
+        <a class="btn btn-ghost" href="https://github.com/Minjxnx/postie-releases" target="_blank" rel="noopener">Release Repo</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <div class="badge-row">
+          <span class="badge ok" id="hero-version-badge">Version 1.0.0</span>
+          <span class="badge" id="hero-tag-badge">Tag: v1.0.0</span>
+          <span class="badge info">Desktop (Zero-CORS) + Web App</span>
+        </div>
+        <h1>Modern API Development Workbench for Desktop &amp; Web</h1>
+        <p class="lead">
+          Build, test, and organize HTTP &amp; GraphQL APIs across <strong>Windows</strong>, <strong>macOS</strong>,
+          and <strong>Linux</strong> — with full Postman Collection v2.1 import/export, <code>pm.*</code> scripting,
+          nested folder grouping, and hybrid Git or Cloud team workspaces.
+        </p>
+
+        <div class="version-bar">
+          <div class="channel-switch" role="tablist" aria-label="Release channel">
+            <button class="channel-btn" id="ch-stable" type="button">Stable Release</button>
+            <button class="channel-btn" id="ch-nightly" type="button">Main Branch Build</button>
+          </div>
+          <label class="version-picker" for="release-version-select">
+            <span>Version:</span>
+            <select id="release-version-select" class="version-select" aria-label="Select Postie release version"></select>
+          </label>
+        </div>
+
+        <div class="hero-cta-box">
+          <div class="meta-line">
+            <span id="detected-os-label">Detected OS: Detecting...</span>
+            <span id="hero-date">Published: 2026-12-13T16:58:31Z</span>
+          </div>
+          <div class="cta-row">
+            <a id="primary-download-btn" class="btn btn-primary" href="#downloads">Download Postie</a>
+            <a class="btn btn-web" href="https://minjxnx.github.io/postie-releases/app/">Launch Web App</a>
+            <button id="primary-copy-sha" class="btn" type="button">Copy SHA-256</button>
+          </div>
+          <div class="meta-line" id="primary-meta">
+            <span>SHA-256 verified</span>
+          </div>
+          <div class="meta-line">
+            <span id="hero-notes">Postie Stable Release (1.0.0, commit fc72cd6) with Windows, Linux, and macOS Desktop installers + Web App + SHA256SUMS.txt.</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="mockup" aria-label="Postie workbench preview">
+        <div class="mockup-bar">
+          <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+          <span>Postie API Platform · Desktop Native Engine</span>
+          <span class="badge ok" style="padding:2px 8px;font-size:11px;">Zero CORS</span>
+        </div>
+        <div class="mockup-body">
+          <div class="req-bar">
+            <div style="display:flex;align-items:center;gap:8px;overflow:hidden;">
+              <span class="method-pill">POST</span>
+              <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e2e8f0;">{{gateway_url}}/v1/payments/intents</span>
+            </div>
+            <span style="color:#6ee7b7;font-weight:700;white-space:nowrap;">200 OK · 42ms</span>
+          </div>
+          <div class="hud-grid">
+            <div class="hud-cell">
+              <div class="hud-label">Postman Format</div>
+              <div class="hud-val">v2.0 &amp; v2.1</div>
+            </div>
+            <div class="hud-cell">
+              <div class="hud-label">Assertions</div>
+              <div class="hud-val" style="color:#6ee7b7;">3 / 3 Passed</div>
+            </div>
+            <div class="hud-cell">
+              <div class="hud-label">Auth Scope</div>
+              <div class="hud-val">Inherited</div>
+            </div>
+          </div>
+          <div class="hud-cell">
+            <div class="hud-label">Included Platform Capabilities</div>
+            <div class="pill-strip" style="margin-top:8px;">
+              <span class="mini-pill">Collection Export/Import</span>
+              <span class="mini-pill">Folder Grouping</span>
+              <span class="mini-pill">cURL &amp; 5-Lang Codegen</span>
+              <span class="mini-pill">pm.* Sandbox</span>
+              <span class="mini-pill">Auto Default Headers</span>
+              <span class="mini-pill">Git + Cloud Sync</span>
+            </div>
+          </div>
+          <div class="hud-cell">
+            <div class="hud-label">Run Anywhere</div>
+            <div style="font-size:12.5px;color:#cbd5e1;margin-top:4px;">
+              Windows <code>Setup / Portable .exe</code> · macOS <code>Universal .dmg</code> (Apple Silicon &amp; Intel) · Linux <code>AppImage / .deb / .tar.gz</code> · Instant <code>Web SPA</code>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-num">Win · macOS · Linux</div>
+        <div class="stat-desc">Native Electron IPC bypassing CORS</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">Postman v2.1 Ready</div>
+        <div class="stat-desc">Import/Export collections &amp; envs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">Hybrid Git + Cloud</div>
+        <div class="stat-desc">Orgs, Workspaces &amp; RBAC roles</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">Live Web Edition</div>
+        <div class="stat-desc">Hosted right on GitHub Pages</div>
+      </div>
     </div>
 
-    <div class="grid">
-      <div class="os-box">
-        <h3>Windows (x64)</h3>
-        <ul>
-          <li><code>Postie-Windows-x64-Setup.exe</code> (77.6 MB)</li>
-          <li><code>Postie-Windows-x64-Portable.exe</code> (77.3 MB)</li>
-        </ul>
+    <section class="block" id="features">
+      <div class="section-head">
+        <div>
+          <h2>Why Postie</h2>
+          <p class="section-sub">Fast, scriptable API testing with zero cloud lock-in across desktop and browser.</p>
+        </div>
       </div>
-      <div class="os-box">
-        <h3>Linux (x86_64)</h3>
-        <ul>
-          <li><code>Postie-Linux-x86_64.AppImage</code> (103.2 MB)</li>
-          <li><code>Postie-Linux-amd64.deb</code> (71.7 MB)</li>
-          <li><code>Postie-Linux-x86_64.tar.gz</code> (97.8 MB)</li>
-        </ul>
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon">01</div>
+          <h3>Desktop Zero-CORS Native Networking</h3>
+          <p>Electron IPC routes requests through Node's native <code>fetch</code> stack — inspect any endpoint, localhost port, or custom header on Windows, macOS, and Linux without browser CORS blocks.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">02</div>
+          <h3>Postman v2.0 / v2.1 Import &amp; Export</h3>
+          <p>Import existing Postman collections, nested folders, collection variables, path variables (<code>:id</code>), and <code>postman_environment.json</code> files, or export clean v2.1 JSON anytime.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">03</div>
+          <h3>Folders, Tabs &amp; Auto Headers</h3>
+          <p>Group requests inside nested folders via drag-and-drop, reorder Chrome-style workspace tabs, split panes side-by-side or stacked, and auto-populate standard HTTP headers automatically.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">04</div>
+          <h3>Dynamic Variables &amp; <code>pm.*</code> Scripts</h3>
+          <p>Use <code>{{baseUrl}}</code> and dynamic generators (<code>{{$guid}}</code>, <code>{{$timestamp}}</code>, <code>{{$randomEmail}}</code>) alongside pre-request and assertion scripts (<code>pm.test()</code>).</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">05</div>
+          <h3>cURL Import &amp; 5-Language Codegen</h3>
+          <p>Paste raw <code>curl</code> commands directly into new tabs and export working snippets for cURL, Fetch, Axios, Python <code>requests</code>, and Go <code>net/http</code> in one click.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">06</div>
+          <h3>Orgs, RBAC &amp; Hybrid Git/Cloud Sync</h3>
+          <p>Organize teams with Owner, Admin, Editor, and Viewer roles (including 1-click personal fork) and sync collections via local storage, Git repositories, or team servers.</p>
+        </article>
       </div>
-      <div class="os-box">
-        <h3>macOS (Universal)</h3>
-        <ul>
-          <li><code>Postie-macOS-Universal.dmg</code> (171.3 MB)</li>
-          <li><code>Postie-macOS-Universal.zip</code> (165.7 MB)</li>
-        </ul>
-      </div>
-    </div>
+    </section>
 
-    <div class="note">
-      <strong>Public Desktop Mirror Setup Required (1-step):</strong>
-      All 7 desktop installers (~765 MB) are already compiled on <code>Minjxnx/postie</code> run
-      <code>49129491739</code>. Set <code>RELEASES_REPO_TOKEN</code> (a Fine-Grained PAT scoped ONLY to
-      <code>Minjxnx/postie-releases</code> with <em>Contents: Read &amp; write</em>) and trigger the workflow
-      below so GitHub Actions mirrors all installers directly into public GitHub Releases and enables one-click
-      public downloads on this portal:
-    </div>
-    <pre>gh secret set RELEASES_REPO_TOKEN --repo Minjxnx/postie
-gh workflow run build-release.yml --repo Minjxnx/postie</pre>
-  </main>
+    <section class="block" id="architecture">
+      <div class="section-head">
+        <div>
+          <h2>Desktop + Web Architecture</h2>
+          <p class="section-sub">One unified codebase built automatically for every platform on GitHub.</p>
+        </div>
+      </div>
+      <div class="flow-grid">
+        <div class="flow-card">
+          <div class="flow-step">RUNTIME 01 · DESKTOP IPC</div>
+          <h3 style="margin:0 0 8px;font-size:17px;">Native Windows, macOS &amp; Linux</h3>
+          <p style="margin:0;color:var(--muted);font-size:13.5px;">Renderer UI communicates over isolated Electron <code>contextBridge</code> IPC with native Node networking — zero CORS restrictions and full header control.</p>
+        </div>
+        <div class="flow-card">
+          <div class="flow-step">RUNTIME 02 · WEB APP SPA</div>
+          <h3 style="margin:0 0 8px;font-size:17px;">Instant Browser Edition</h3>
+          <p style="margin:0;color:var(--muted);font-size:13.5px;">Launch Postie directly at <a href="https://minjxnx.github.io/postie-releases/app/" style="color:#fdba74;text-decoration:underline;"><code>/app/</code></a> with full collections, Postman import/export, codegen, and local workspace persistence.</p>
+        </div>
+        <div class="flow-card">
+          <div class="flow-step">RUNTIME 03 · GITHUB CI/CD</div>
+          <h3 style="margin:0 0 8px;font-size:17px;">Automated Verified Releases</h3>
+          <p style="margin:0;color:var(--muted);font-size:13.5px;">Every release compiles installers natively on <code>windows-latest</code>, <code>ubuntu-22.04</code>, and <code>macos-latest</code> (Universal) and publishes <code>SHA256SUMS.txt</code> + <code>latest.json</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="downloads">
+      <div class="section-head">
+        <div>
+          <h2>All Platforms &amp; Installers</h2>
+          <p class="section-sub">Auto-updated directly from GitHub Actions. Always verify checksums before running.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Filter by OS">
+          <button class="tab-btn active" data-filter="all" type="button">All OSes</button>
+          <button class="tab-btn" data-filter="windows" type="button">Windows</button>
+          <button class="tab-btn" data-filter="macos" type="button">macOS</button>
+          <button class="tab-btn" data-filter="linux" type="button">Linux</button>
+        </div>
+      </div>
+
+      <div class="version-pills" id="version-pills" aria-label="Available release versions"></div>
+
+      <div class="grid" id="asset-grid">
+        
+            <article class="asset-card" data-key="windows-x86_64">
+              <div class="asset-head">
+                <span class="os-pill">Windows</span>
+                <span class="size-pill">77.6 MB</span>
+              </div>
+              <h3>NSIS Installer (.exe)</h3>
+              <p class="asset-desc">Recommended Windows x64 installer with Start Menu &amp; Desktop shortcuts and native Node IPC engine.</p>
+              <div class="asset-actions">
+                <a class="btn btn-download" href="https://github.com/Minjxnx/postie-releases/releases/download/v1.0.0/Postie-Windows-x64-Setup.exe" rel="noopener">Download Postie-Windows-x64-Setup.exe</a>
+                <button class="btn btn-ghost copy-sha" type="button" data-sha="04fd3d23849bf50e3215baa51eee60d2c172f945bd31e82c3d5b02fc6cbe7b7f">Copy SHA-256</button>
+              </div>
+              <code class="sha-preview">SHA-256: 04fd3d23849bf50e...6cbe7b7f</code>
+            </article>
+            
+
+            <article class="asset-card" data-key="linux-x86_64-appimage">
+              <div class="asset-head">
+                <span class="os-pill">Linux</span>
+                <span class="size-pill">103.0 MB</span>
+              </div>
+              <h3>Portable AppImage (x86_64)</h3>
+              <p class="asset-desc">Built on ubuntu-22.04 for broad glibc compatibility across Ubuntu, Fedora, Debian, Mint, and Arch.</p>
+              <div class="asset-actions">
+                <a class="btn btn-download" href="https://github.com/Minjxnx/postie-releases/releases/download/v1.0.0/Postie-Linux-x86_64.AppImage" rel="noopener">Download Postie-Linux-x86_64.AppImage</a>
+                <button class="btn btn-ghost copy-sha" type="button" data-sha="98c4f92c96ac11b7623b4e5614533d24015ac6480aff843dfd0033cc14fdd2fe">Copy SHA-256</button>
+              </div>
+              <code class="sha-preview">SHA-256: 98c4f92c96ac11b7...14fdd2fe</code>
+            </article>
+            
+
+            <article class="asset-card" data-key="linux-x86_64">
+              <div class="asset-head">
+                <span class="os-pill">Linux</span>
+                <span class="size-pill">97.8 MB</span>
+              </div>
+              <h3>Binary Archive (.tar.gz)</h3>
+              <p class="asset-desc">Standalone compressed bundle for custom system placements, containers, or portable scripts.</p>
+              <div class="asset-actions">
+                <a class="btn btn-download" href="https://github.com/Minjxnx/postie-releases/releases/download/v1.0.0/Postie-Linux-x86_64.tar.gz" rel="noopener">Download Postie-Linux-x86_64.tar.gz</a>
+                <button class="btn btn-ghost copy-sha" type="button" data-sha="3c62b2b55912e55abc875da2a38175a14650fed9d84ac6ce4ec887852f8bcb92">Copy SHA-256</button>
+              </div>
+              <code class="sha-preview">SHA-256: 3c62b2b55912e55a...2f8bcb92</code>
+            </article>
+            
+
+            <article class="asset-card" data-key="darwin-universal">
+              <div class="asset-head">
+                <span class="os-pill">macOS</span>
+                <span class="size-pill">171.3 MB</span>
+              </div>
+              <h3>Universal Disk Image (.dmg)</h3>
+              <p class="asset-desc">Universal macOS build supporting both Apple Silicon (M1–M4) and Intel Macs in one image.</p>
+              <div class="asset-actions">
+                <a class="btn btn-download" href="https://github.com/Minjxnx/postie-releases/releases/download/v1.0.0/Postie-macOS-Universal.dmg" rel="noopener">Download Postie-macOS-Universal.dmg</a>
+                <button class="btn btn-ghost copy-sha" type="button" data-sha="ec2bab1b73a6533974170f17bdf82c7ed9f414480c8bcdbc9217a710dc09baa1">Copy SHA-256</button>
+              </div>
+              <code class="sha-preview">SHA-256: ec2bab1b73a65339...dc09baa1</code>
+            </article>
+            
+      </div>
+    </section>
+
+    <section class="block" id="quickstart">
+      <div class="section-head">
+        <div>
+          <h2>Quick Start &amp; Checksum Verification</h2>
+          <p class="section-sub">Setup instructions for Windows, macOS, Linux, and Browser mode.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Quick Start OS">
+          <button class="tab-btn guide-tab active" data-guide="windows" type="button">Windows</button>
+          <button class="tab-btn guide-tab" data-guide="macos" type="button">macOS</button>
+          <button class="tab-btn guide-tab" data-guide="linux" type="button">Linux</button>
+          <button class="tab-btn guide-tab" data-guide="web" type="button">Web App</button>
+        </div>
+      </div>
+      <div class="guide-panel">
+        <div class="guide-body active" data-guide-panel="windows">
+          <strong>Windows (Setup Installer &amp; Single Portable .exe)</strong>
+          <p class="asset-desc" style="min-height:0;margin-top:6px;">
+            Run <code>Postie-Windows-x64-Setup.exe</code> to install with Start Menu shortcuts, or run <code>Postie-Windows-x64-Portable.exe</code> directly without installation. If Windows SmartScreen prompts on unsigned releases, click <em>More info → Run anyway</em>.
+          </p>
+          <pre class="verify">Get-FileHash .\Postie-Windows-x64-Setup.exe -Algorithm SHA256
+curl -fsSL https://minjxnx.github.io/postie-releases/SHA256SUMS.txt</pre>
+        </div>
+        <div class="guide-body" data-guide-panel="macos">
+          <strong>macOS (Universal Apple Silicon M1–M4 + Intel)</strong>
+          <p class="asset-desc" style="min-height:0;margin-top:6px;">
+            Open <code>Postie-macOS-Universal.dmg</code> and drag <strong>Postie.app</strong> into <code>/Applications</code>. Because CI releases do not yet include an Apple Developer notarization certificate, clear the Gatekeeper quarantine flag once before launching:
+          </p>
+          <pre class="verify">xattr -cr /Applications/Postie.app
+shasum -a 256 ~/Downloads/Postie-macOS-Universal.dmg</pre>
+        </div>
+        <div class="guide-body" data-guide-panel="linux">
+          <strong>Linux (AppImage / .deb / .tar.gz)</strong>
+          <p class="asset-desc" style="min-height:0;margin-top:6px;">
+            Built on Ubuntu 22.04 for broad distribution support across Ubuntu, Debian, Fedora, Linux Mint, and Arch:
+          </p>
+          <pre class="verify"># Portable AppImage:
+chmod +x Postie-Linux-x86_64.AppImage &amp;&amp; ./Postie-Linux-x86_64.AppImage
+# Debian / Ubuntu:
+sudo apt install ./Postie-Linux-amd64.deb
+# Verify SHA-256:
+curl -fsSLO https://minjxnx.github.io/postie-releases/SHA256SUMS.txt &amp;&amp; sha256sum -c --ignore-missing SHA256SUMS.txt</pre>
+        </div>
+        <div class="guide-body" data-guide-panel="web">
+          <strong>Postie Web App (Zero-Install Browser Edition)</strong>
+          <p class="asset-desc" style="min-height:0;margin-top:6px;">
+            Launch <a href="https://minjxnx.github.io/postie-releases/app/" style="color:#fdba74;text-decoration:underline;">https://minjxnx.github.io/postie-releases/app/</a> in Chrome, Firefox, Edge, or Safari to work with Postman collections, environments, and code generation directly from GitHub Pages. Use the native Desktop app whenever calling APIs without browser CORS headers.
+          </p>
+          <pre class="verify">Live Web URL: https://minjxnx.github.io/postie-releases/app/</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="faq">
+      <div class="section-head">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p class="section-sub">Desktop vs. Web, Postman compatibility, and automated GitHub Releases.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Why use the Postie Desktop App vs. the Web App?</summary>
+          <p>Both share the same modern API workbench UI. The Web App launches instantly in any browser at <code>/app/</code>, while the Desktop App (Windows, macOS, Linux) routes HTTP requests through Node.js via Electron IPC so you can test local APIs and non-CORS endpoints without browser restrictions.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I import existing Postman collections and environments?</summary>
+          <p>Yes. Click <strong>Import</strong> to upload any Postman v2.0/v2.1 collection or <code>postman_environment.json</code> file. Folder hierarchies, collection variables, path parameters, and inherited Bearer/Basic/API-Key auth work immediately, and you can export collections back to Postman v2.1 JSON anytime.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does this download page stay synchronized with GitHub releases?</summary>
+          <p>Every tagged release (<code>v*.*.*</code>) and primary branch build runs automated GitHub Actions builds across Windows, Ubuntu 22.04, and macOS Universal, updates GitHub Releases, regenerates <code>channels.json</code>, <code>latest.json</code>, <code>SHA256SUMS.txt</code>, and deploys both this page and <code>/app/</code> automatically.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I verify updates inside Postie?</summary>
+          <p>Click the <strong>Updates</strong> pill in Postie's top header bar. Postie fetches <code>https://minjxnx.github.io/postie-releases/latest.json</code>, verifies your OS package target and SHA-256 hash, and opens the direct release installer.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <span>Postie Public Distribution Portal (Minjxnx/postie-releases) — Auto-updated on every release push.</span>
+      <span>
+        <a href="https://minjxnx.github.io/postie-releases/app/">Web App</a> ·
+        <a href="https://github.com/Minjxnx/postie-releases/releases" target="_blank" rel="noopener">GitHub Releases</a> ·
+        <a href="./latest.json">latest.json</a> ·
+        <span id="sync-status">Loaded release manifest (1.0.0)</span>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    const ARTIFACTS = [{"key": "windows-x86_64", "filename": "Postie-Windows-x64-Setup.exe", "os": "Windows", "label": "NSIS Installer (.exe)", "description": "Recommended Windows x64 installer with Start Menu & Desktop shortcuts and native Node IPC engine.", "group": "windows"}, {"key": "windows-x86_64-portable", "filename": "Postie-Windows-x64-Portable.exe", "os": "Windows", "label": "Portable Single Executable (.exe)", "description": "Zero-install standalone executable you can launch from anywhere on Windows 10/11.", "group": "windows"}, {"key": "linux-x86_64-appimage", "filename": "Postie-Linux-x86_64.AppImage", "os": "Linux", "label": "Portable AppImage (x86_64)", "description": "Built on ubuntu-22.04 for broad glibc compatibility across Ubuntu, Fedora, Debian, Mint, and Arch.", "group": "linux"}, {"key": "linux-x86_64-deb", "filename": "Postie-Linux-amd64.deb", "os": "Linux", "label": "Debian / Ubuntu Package (.deb)", "description": "Native .deb package with desktop menu entry (`sudo apt install ./Postie-Linux-amd64.deb`).", "group": "linux"}, {"key": "linux-x86_64", "filename": "Postie-Linux-x86_64.tar.gz", "os": "Linux", "label": "Binary Archive (.tar.gz)", "description": "Standalone compressed bundle for custom system placements, containers, or portable scripts.", "group": "linux"}, {"key": "darwin-universal", "filename": "Postie-macOS-Universal.dmg", "os": "macOS", "label": "Universal Disk Image (.dmg)", "description": "Universal macOS build supporting both Apple Silicon (M1\u2013M4) and Intel Macs in one image.", "group": "macos"}, {"key": "darwin-universal-zip", "filename": "Postie-macOS-Universal.zip", "os": "macOS", "label": "Universal App Archive (.zip)", "description": "Direct zipped Postie.app bundle for Homebrew casks, CLI extraction, or rapid automated updates.", "group": "macos"}];
+    const REPO_SLUG = "Minjxnx/postie-releases";
+    let channelsData = {"repo": "Minjxnx/postie-releases", "updated_at": "2026-12-13T16:58:31Z", "default_channel": "stable", "stable": {"version": "1.0.0", "tag": "v1.0.0", "channel": "stable", "notes": "Postie Stable Release (1.0.0, commit fc72cd6) with Windows, Linux, and macOS Desktop installers + Web App + SHA256SUMS.txt.", "pub_date": "2026-12-13T16:58:31Z", "repo": "Minjxnx/postie-releases", "platforms": {"windows-x86_64": {"url": "https://github.com/Minjxnx/postie-releases/releases/download/v1.0.0/Postie-Windows-x64-Setup.exe", "sha256": "04fd3d23849bf50e3215baa51eee60d2c172f945bd31e82c3d5b02fc6cbe7b7f", "size": 81330047, "filename": "Postie-Windows-x64-Setup.exe"}, "linux-x86_64-appimage": {"url": "https://github.com/Minjxnx/postie-releases/releases/download/v1.0.0/Postie-Linux-x86_64.AppImage", "sha256": "98c4f92c96ac11b7623b4e5614533d24015ac6480aff843dfd0033cc14fdd2fe", "size": 107993389, "filename": "Postie-Linux-x86_64.AppImage"}, "linux-x86_64": {"url": "https://github.com/Minjxnx/postie-releases/releases/download/v1.0.0/Postie-Linux-x86_64.tar.gz", "sha256": "3c62b2b55912e55abc875da2a38175a14650fed9d84ac6ce4ec887852f8bcb92", "size": 102569294, "filename": "Postie-Linux-x86_64.tar.gz"}, "darwin-universal": {"url": "https://github.com/Minjxnx/postie-releases/releases/download/v1.0.0/Postie-macOS-Universal.dmg", "sha256": "ec2bab1b73a6533974170f17bdf82c7ed9f414480c8bcdbc9217a710dc09baa1", "size": 179653789, "filename": "Postie-macOS-Universal.dmg"}}}, "nightly": {"version": "1.0.0+fc72cd6", "tag": "latest-build", "channel": "nightly", "notes": "Postie Main Branch Build (1.0.0+fc72cd6, commit fc72cd6) with Windows, Linux, and macOS Desktop installers + Web App + SHA256SUMS.txt.", "pub_date": "2026-12-13T16:58:30Z", "repo": "Minjxnx/postie-releases", "platforms": {"windows-x86_64": {"url": "https://github.com/Minjxnx/postie-releases/releases/download/latest-build/Postie-Windows-x64-Setup.exe", "sha256": "04fd3d23849bf50e3215baa51eee60d2c172f945bd31e82c3d5b02fc6cbe7b7f", "size": 81330047, "filename": "Postie-Windows-x64-Setup.exe"}, "linux-x86_64-appimage": {"url": "https://github.com/Minjxnx/postie-releases/releases/download/latest-build/Postie-Linux-x86_64.AppImage", "sha256": "98c4f92c96ac11b7623b4e5614533d24015ac6480aff843dfd0033cc14fdd2fe", "size": 107993389, "filename": "Postie-Linux-x86_64.AppImage"}, "linux-x86_64": {"url": "https://github.com/Minjxnx/postie-releases/releases/download/latest-build/Postie-Linux-x86_64.tar.gz", "sha256": "3c62b2b55912e55abc875da2a38175a14650fed9d84ac6ce4ec887852f8bcb92", "size": 102569294, "filename": "Postie-Linux-x86_64.tar.gz"}, "darwin-universal": {"url": "https://github.com/Minjxnx/postie-releases/releases/download/latest-build/Postie-macOS-Universal.dmg", "sha256": "ec2bab1b73a6533974170f17bdf82c7ed9f414480c8bcdbc9217a710dc09baa1", "size": 179653789, "filename": "Postie-macOS-Universal.dmg"}}}, "versions": [{"version": "1.0.0", "tag": "v1.0.0", "channel": "stable", "notes": "Postie Stable Release (1.0.0, commit fc72cd6) with Windows, Linux, and macOS Desktop installers + Web App + SHA256SUMS.txt.", "pub_date": "2026-12-13T16:58:31Z", "repo": "Minjxnx/postie-releases", "platforms": {"windows-x86_64": {"url": "https://github.com/Minjxnx/postie-releases/releases/download/v1.0.0/Postie-Windows-x64-Setup.exe", "sha256": "04fd3d23849bf50e3215baa51eee60d2c172f945bd31e82c3d5b02fc6cbe7b7f", "size": 81330047, "filename": "Postie-Windows-x64-Setup.exe"}, "linux-x86_64-appimage": {"url": "https://github.com/Minjxnx/postie-releases/releases/download/v1.0.0/Postie-Linux-x86_64.AppImage", "sha256": "98c4f92c96ac11b7623b4e5614533d24015ac6480aff843dfd0033cc14fdd2fe", "size": 107993389, "filename": "Postie-Linux-x86_64.AppImage"}, "linux-x86_64": {"url": "https://github.com/Minjxnx/postie-releases/releases/download/v1.0.0/Postie-Linux-x86_64.tar.gz", "sha256": "3c62b2b55912e55abc875da2a38175a14650fed9d84ac6ce4ec887852f8bcb92", "size": 102569294, "filename": "Postie-Linux-x86_64.tar.gz"}, "darwin-universal": {"url": "https://github.com/Minjxnx/postie-releases/releases/download/v1.0.0/Postie-macOS-Universal.dmg", "sha256": "ec2bab1b73a6533974170f17bdf82c7ed9f414480c8bcdbc9217a710dc09baa1", "size": 179653789, "filename": "Postie-macOS-Universal.dmg"}}}, {"version": "1.0.0+fc72cd6", "tag": "latest-build", "channel": "nightly", "notes": "Postie Main Branch Build (1.0.0+fc72cd6, commit fc72cd6) with Windows, Linux, and macOS Desktop installers + Web App + SHA256SUMS.txt.", "pub_date": "2026-12-13T16:58:30Z", "repo": "Minjxnx/postie-releases", "platforms": {"windows-x86_64": {"url": "https://github.com/Minjxnx/postie-releases/releases/download/latest-build/Postie-Windows-x64-Setup.exe", "sha256": "04fd3d23849bf50e3215baa51eee60d2c172f945bd31e82c3d5b02fc6cbe7b7f", "size": 81330047, "filename": "Postie-Windows-x64-Setup.exe"}, "linux-x86_64-appimage": {"url": "https://github.com/Minjxnx/postie-releases/releases/download/latest-build/Postie-Linux-x86_64.AppImage", "sha256": "98c4f92c96ac11b7623b4e5614533d24015ac6480aff843dfd0033cc14fdd2fe", "size": 107993389, "filename": "Postie-Linux-x86_64.AppImage"}, "linux-x86_64": {"url": "https://github.com/Minjxnx/postie-releases/releases/download/latest-build/Postie-Linux-x86_64.tar.gz", "sha256": "3c62b2b55912e55abc875da2a38175a14650fed9d84ac6ce4ec887852f8bcb92", "size": 102569294, "filename": "Postie-Linux-x86_64.tar.gz"}, "darwin-universal": {"url": "https://github.com/Minjxnx/postie-releases/releases/download/latest-build/Postie-macOS-Universal.dmg", "sha256": "ec2bab1b73a6533974170f17bdf82c7ed9f414480c8bcdbc9217a710dc09baa1", "size": 179653789, "filename": "Postie-macOS-Universal.dmg"}}}]};
+    let currentChannel = channelsData.default_channel || (channelsData.stable ? "stable" : "nightly");
+    let releasesByTag = {};
+    let releaseOrder = [];
+    let selectedTag = "";
+    let osFilter = "all";
+    let primaryDigest = "";
+
+    function detectPlatform() {
+      const ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.userAgent || "";
+      const lower = ua.toLowerCase();
+      if (lower.includes("mac") || lower.includes("darwin")) return { group: "macos", label: "macOS (Apple Silicon & Intel)", key: "darwin-universal" };
+      if (lower.includes("win")) return { group: "windows", label: "Windows (x64)", key: "windows-x86_64" };
+      return { group: "linux", label: "Linux (x86_64)", key: "linux-x86_64-appimage" };
+    }
+
+    function fmtBytes(bytes) {
+      let v = Number(bytes) || 0;
+      const units = ["B", "KB", "MB", "GB"];
+      let idx = 0;
+      while (v >= 1024 && idx < units.length - 1) {
+        v /= 1024;
+        idx += 1;
+      }
+      return (idx === 0 ? v.toFixed(0) : v.toFixed(1)) + " " + units[idx];
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function addReleaseEntry(entry) {
+      if (!entry || !entry.tag) return;
+      const tag = String(entry.tag);
+      const existing = releasesByTag[tag];
+      if (!existing) {
+        releasesByTag[tag] = entry;
+        releaseOrder.push(tag);
+        return;
+      }
+      // Preserve known sha256 digests from channelsData while updating any new asset URLs
+      const mergedPlatforms = Object.assign({}, existing.platforms || {});
+      for (const [k, v] of Object.entries(entry.platforms || {})) {
+        const prev = mergedPlatforms[k] || {};
+        mergedPlatforms[k] = {
+          url: v.url || prev.url || "",
+          size: v.size || prev.size || 0,
+          filename: v.filename || prev.filename || "",
+          sha256: v.sha256 || prev.sha256 || "",
+        };
+      }
+      releasesByTag[tag] = Object.assign({}, existing, entry, { platforms: mergedPlatforms });
+    }
+
+    function rebuildReleasesIndex(apiReleases) {
+      releasesByTag = {};
+      releaseOrder = [];
+      if (channelsData.stable) addReleaseEntry(channelsData.stable);
+      if (channelsData.nightly) addReleaseEntry(channelsData.nightly);
+      if (Array.isArray(channelsData.versions)) {
+        for (const v of channelsData.versions) addReleaseEntry(v);
+      }
+      if (Array.isArray(apiReleases)) {
+        for (const ghRel of apiReleases) {
+          if (!ghRel || !ghRel.tag_name || ghRel.draft) continue;
+          const platforms = {};
+          for (const asset of (ghRel.assets || [])) {
+            const meta = ARTIFACTS.find((a) => a.filename === asset.name);
+            if (!meta) continue;
+            const rawDigest = String(asset.digest || "").replace(/^sha256:/i, "");
+            platforms[meta.key] = {
+              url: asset.browser_download_url,
+              size: asset.size || 0,
+              filename: asset.name,
+              sha256: rawDigest,
+            };
+          }
+          if (Object.keys(platforms).length === 0) continue;
+          const tag = String(ghRel.tag_name);
+          const cleanVer = tag.startsWith("v") ? tag.slice(1) : (ghRel.name || tag);
+          addReleaseEntry({
+            version: cleanVer,
+            tag: tag,
+            channel: ghRel.prerelease ? "nightly" : "stable",
+            notes: ghRel.body || ghRel.name || ("Release " + tag),
+            pub_date: ghRel.published_at || ghRel.created_at || "",
+            platforms: platforms,
+          });
+        }
+      }
+      if (!selectedTag || !releasesByTag[selectedTag]) {
+        const fallback = channelsData[currentChannel] || channelsData.stable || channelsData.nightly;
+        selectedTag = (fallback && fallback.tag) || releaseOrder[0] || "";
+      }
+    }
+
+    function selectGuide(group) {
+      document.querySelectorAll(".guide-tab").forEach((t) => {
+        t.classList.toggle("active", t.getAttribute("data-guide") === group);
+      });
+      document.querySelectorAll(".guide-body").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-guide-panel") === group);
+      });
+    }
+
+    function render() {
+      const rel = releasesByTag[selectedTag] || channelsData[currentChannel] || channelsData.nightly || channelsData.stable;
+      if (!rel) return;
+      selectedTag = rel.tag;
+
+      document.getElementById("hero-version-badge").textContent = "Version " + rel.version;
+      document.getElementById("hero-tag-badge").textContent = "Tag: " + rel.tag;
+      document.getElementById("hero-notes").textContent = rel.notes || "";
+      document.getElementById("hero-date").textContent = "Published: " + (rel.pub_date || "");
+
+      const btnStable = document.getElementById("ch-stable");
+      const btnNightly = document.getElementById("ch-nightly");
+      btnStable.disabled = !channelsData.stable;
+      btnNightly.disabled = !channelsData.nightly;
+      btnStable.textContent = channelsData.stable ? "Stable (" + channelsData.stable.version + ")" : "Stable (No tag yet)";
+      btnNightly.textContent = channelsData.nightly ? "Main Build (" + channelsData.nightly.version + ")" : "Main Branch Build";
+      btnStable.classList.toggle("active", !!(channelsData.stable && selectedTag === channelsData.stable.tag));
+      btnNightly.classList.toggle("active", !!(channelsData.nightly && selectedTag === channelsData.nightly.tag));
+
+      const verSelect = document.getElementById("release-version-select");
+      if (verSelect) {
+        verSelect.innerHTML = releaseOrder.map((tag) => {
+          const r = releasesByTag[tag];
+          const label = (r.channel === "stable" ? "Stable " : "") + r.version + " (" + tag + ")";
+          return '<option value="' + esc(tag) + '"' + (tag === selectedTag ? ' selected' : '') + '>' + esc(label) + '</option>';
+        }).join("");
+      }
+
+      const pillsEl = document.getElementById("version-pills");
+      if (pillsEl) {
+        pillsEl.innerHTML = releaseOrder.map((tag) => {
+          const r = releasesByTag[tag];
+          const isAct = tag === selectedTag;
+          return '<button type="button" class="version-pill-btn' + (isAct ? ' active' : '') + '" data-ver-tag="' + esc(tag) + '">' + esc(r.version + ' · ' + tag) + '</button>';
+        }).join("");
+        pillsEl.querySelectorAll(".version-pill-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedTag = btn.getAttribute("data-ver-tag") || "";
+            render();
+          });
+        });
+      }
+
+      const detected = detectPlatform();
+      document.getElementById("detected-os-label").textContent = "Detected OS: " + detected.label;
+      let primaryAsset = (rel.platforms && rel.platforms[detected.key]) || null;
+      let primaryMeta = ARTIFACTS.find((a) => a.key === detected.key) || null;
+      if (!primaryAsset && rel.platforms) {
+        for (const meta of ARTIFACTS) {
+          if (meta.group === detected.group && rel.platforms[meta.key]) {
+            primaryAsset = rel.platforms[meta.key];
+            primaryMeta = meta;
+            break;
+          }
+        }
+      }
+      if (!primaryAsset && rel.platforms) {
+        for (const meta of ARTIFACTS) {
+          if (rel.platforms[meta.key]) {
+            primaryAsset = rel.platforms[meta.key];
+            primaryMeta = meta;
+            break;
+          }
+        }
+      }
+      const primaryBtn = document.getElementById("primary-download-btn");
+      if (primaryAsset && primaryMeta) {
+        primaryBtn.href = primaryAsset.url;
+        primaryBtn.textContent = "Download for " + primaryMeta.os + " (" + fmtBytes(primaryAsset.size) + ")";
+        primaryDigest = primaryAsset.sha256 || "";
+        const shaHtml = primaryDigest
+          ? "<span>SHA-256: <code>" + esc(primaryDigest.slice(0, 16)) + "...</code></span>"
+          : "<span>Verified release binary</span>";
+        document.getElementById("primary-meta").innerHTML =
+          "<span>File: <code>" + esc(primaryAsset.filename || primaryMeta.filename) + "</code></span>" + shaHtml;
+      }
+
+      const grid = document.getElementById("asset-grid");
+      const cards = [];
+      for (const meta of ARTIFACTS) {
+        if (osFilter !== "all" && meta.group !== osFilter) continue;
+        const item = rel.platforms && rel.platforms[meta.key];
+        if (!item) continue;
+        const fname = item.filename || meta.filename;
+        const sha = item.sha256 || "";
+        const shaRow = sha
+          ? '<code class="sha-preview">SHA-256: ' + esc(sha.slice(0, 16) + "..." + sha.slice(-8)) + '</code>'
+          : '<code class="sha-preview">Release tag: ' + esc(rel.tag) + '</code>';
+        const copyBtn = sha
+          ? '<button class="btn btn-ghost copy-sha" type="button" data-sha="' + esc(sha) + '">Copy SHA-256</button>'
+          : '';
+        cards.push(
+          '<article class="asset-card">' +
+            '<div class="asset-head">' +
+              '<span class="os-pill">' + esc(meta.os) + '</span>' +
+              '<span class="size-pill">' + esc(fmtBytes(item.size)) + '</span>' +
+            '</div>' +
+            '<h3>' + esc(meta.label) + '</h3>' +
+            '<p class="asset-desc">' + esc(meta.description) + '</p>' +
+            '<div class="asset-actions">' +
+              '<a class="btn btn-download" href="' + esc(item.url) + '" rel="noopener">Download ' + esc(fname) + '</a>' +
+              copyBtn +
+            '</div>' +
+            shaRow +
+          '</article>'
+        );
+      }
+      if (cards.length === 0) {
+        grid.innerHTML =
+          '<article class="asset-card">' +
+            '<h3>No packages for this OS filter in ' + esc(rel.tag) + '</h3>' +
+            '<p class="asset-desc">Try switching back to All OSes or picking another release version above.</p>' +
+          '</article>';
+      } else {
+        grid.innerHTML = cards.join("");
+      }
+      wireCopyButtons();
+    }
+
+    function wireCopyButtons() {
+      document.querySelectorAll(".copy-sha").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const sha = btn.getAttribute("data-sha");
+          if (!sha || !navigator.clipboard) return;
+          try {
+            await navigator.clipboard.writeText(sha);
+            const old = btn.textContent;
+            btn.textContent = "Copied!";
+            setTimeout(() => { btn.textContent = old; }, 1400);
+          } catch (_) {}
+        });
+      });
+    }
+
+    document.getElementById("primary-copy-sha").addEventListener("click", async (e) => {
+      if (!primaryDigest || !navigator.clipboard) return;
+      try {
+        await navigator.clipboard.writeText(primaryDigest);
+        const btn = e.currentTarget;
+        const old = btn.textContent;
+        btn.textContent = "Copied SHA-256!";
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      } catch (_) {}
+    });
+
+    document.getElementById("ch-stable").addEventListener("click", () => {
+      if (channelsData.stable) { currentChannel = "stable"; selectedTag = channelsData.stable.tag; render(); }
+    });
+    document.getElementById("ch-nightly").addEventListener("click", () => {
+      if (channelsData.nightly) { currentChannel = "nightly"; selectedTag = channelsData.nightly.tag; render(); }
+    });
+    document.getElementById("release-version-select").addEventListener("change", (e) => {
+      selectedTag = e.target.value;
+      render();
+    });
+    document.querySelectorAll(".tab-btn:not(.guide-tab)").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        osFilter = tab.getAttribute("data-filter") || "all";
+        document.querySelectorAll(".tab-btn:not(.guide-tab)").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        render();
+      });
+    });
+    document.querySelectorAll(".guide-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        selectGuide(tab.getAttribute("data-guide") || "windows");
+      });
+    });
+
+    let fetchedApiReleases = null;
+    rebuildReleasesIndex(null);
+    selectGuide(detectPlatform().group);
+    render();
+
+    fetch("./channels.json?ts=" + Date.now())
+      .then((res) => (res.ok ? res.json() : null))
+      .then((fresh) => {
+        if (!fresh) return;
+        channelsData = fresh;
+        currentChannel = fresh.default_channel || (fresh.stable ? "stable" : "nightly");
+        rebuildReleasesIndex(fetchedApiReleases);
+        render();
+        const active = releasesByTag[selectedTag] || channelsData[currentChannel] || channelsData.nightly || channelsData.stable;
+        if (active) {
+          document.getElementById("sync-status").textContent = "Synced live manifest (" + active.version + ")";
+        }
+      })
+      .catch(() => {});
+
+    fetch("https://api.github.com/repos/" + REPO_SLUG + "/releases?per_page=25")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((releases) => {
+        if (!Array.isArray(releases)) return;
+        fetchedApiReleases = releases;
+        rebuildReleasesIndex(fetchedApiReleases);
+        render();
+      })
+      .catch(() => {});
+  </script>
 </body>
 </html>
